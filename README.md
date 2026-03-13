@@ -92,7 +92,7 @@ response).
 
 **Transport Layer Security (TLS)**
 
-To be able to use the services, you need to add the server certificate to your trust store. You can find the certificates for both test and production here [https://github.com/skat/emcs-b2b-ws/tree/master/crt](https://github.com/skat/emcs-b2b-ws/tree/master/crt)
+To be able to use the services, you need to add the server certificate to your trust store. You can find the certificates for both test and production here [pem](/pem).
 
 The sample client in this GitHub repository comes prepared with server certificate for the test environment in the trust store.
 
@@ -101,8 +101,7 @@ The sample client in this GitHub repository comes prepared with server certifica
 To be able to use the Web Services you also need a company certificate (VOCES3) from MitID Erhverv (OCES3).
 A company certificate for the test environment is provided by contacting Skattestyrelsen. 
 To be able to use the services in production, you need to get an official company certificate. 
-Information on how to get this is attached when you get access to the test environment. See more on the security & certificates here: 
-[https://github.com/skat/emcs-b2b-ws#security](https://github.com/skat/emcs-b2b-ws#security)
+Information on how to get this is attached when you get access to the test environment. 
 
 The company certificate is used to sign the payload. The certificate is also used to validate and decrypt the response. 
 
