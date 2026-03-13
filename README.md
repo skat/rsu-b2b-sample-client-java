@@ -453,13 +453,6 @@ The `rsu-policy-sign.xml` file details which parts are to be signed and how to p
 certificate for authentication on the server side. This configuration file also demonstrates how
 secure transport (https) is enabled client side.
 
-**NOTE:**: The RSU services are for a limited time also provided with this policy:
-
-[rsu-policy.xml](rsu-b2b-sample-client/src/main/resources/rsu-policy.xml)
-
-This policy configuration adds payload encryption in addition to the policies defined inside `rsu-policy-sign.xml` and
-is only provided here for users that have not yet migrated to `rsu-policy-sign.xml`  (or equivalent).
-
 ### The web based test client
 
 The web based test client (`rsu-b2b-sample-client-gui`) is kept as simple as possible using a very simple 
