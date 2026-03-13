@@ -80,16 +80,6 @@
                         </div>
 
                         <div class="form-group">
-                          <label for="policy">Policy</label>
-                          <select class="form-control" th:field="*{model.policy}" id="policy">
-                            <option th:each="policy : ${model.policiesList}"
-                                    th:value="${policy.key}"
-                                    th:text="${policy.value}">
-                            </option>
-                          </select>
-                        </div>
-
-                        <div class="form-group">
                           <label for="txId">Override 'HovedOplysninger' (Transaction Id and Time)</label>
                           <input type="checkbox" th:field="*{model.overrideTxInfo}" id="txId"/>
                         </div>

@@ -22,7 +22,6 @@ public class ServiceTestForm implements Serializable {
 
     private String certificateAlias;
 
-    private String policy;
 
     private String request;
 
@@ -39,8 +38,6 @@ public class ServiceTestForm implements Serializable {
     private Map<String,String> environments;
 
     private Map<String,String> certificates;
-
-    private Map<String,String> policiesList;
 
     public String getEnvironment() {
         return environment;
@@ -64,14 +61,6 @@ public class ServiceTestForm implements Serializable {
 
     public void setCertificateAlias(String certificateAlias) {
         this.certificateAlias = certificateAlias;
-    }
-
-    public String getPolicy() {
-        return policy;
-    }
-
-    public void setPolicy(String policy) {
-        this.policy = policy;
     }
 
     public String getRequest() {
@@ -114,14 +103,6 @@ public class ServiceTestForm implements Serializable {
         this.certificates = certificates;
     }
 
-    public Map<String, String> getPoliciesList() {
-        return policiesList;
-    }
-
-    public void setPoliciesList(HashMap<String, String> policiesList) {
-        this.policiesList = policiesList;
-    }
-
     public String getRequestMMF() { return requestMMF; }
 
     public void setRequestMMF(String requestMMF) { this.requestMMF = requestMMF; }
@@ -139,7 +120,6 @@ public class ServiceTestForm implements Serializable {
             services = new HashMap<String,String>();
             certificates = new HashMap<String,String>();
             environments = new HashMap<String,String>();
-            policiesList = new HashMap<String,String>();
             Config config = ConfigHelper.getConfiguration();
             for (String service : config.getStringList("services")) {
                 services.put(service,service);
@@ -151,13 +131,9 @@ public class ServiceTestForm implements Serializable {
             for (String alias : activeAliases) {
                 certificates.put(alias,config.getString("certificateCommenNames." + alias));
             }
-            policiesList.put("rsu-policy-sign.xml","Timestamp-Sign");
-            policiesList.put("rsu-policy.xml","Timestamp-Sign-Encrypt");
-
             // set default values
             this.service = config.getString("default.service");
             this.environment = config.getString("default.environment");
-            this.policy = config.getString("default.policy");
             this.certificateAlias = config.getString("default.certificateAlias");
             // Just a sample request to get started!
             requestMMF = getDocument("ModtagMomsangivelseForeloebig_I_Sample.xml");

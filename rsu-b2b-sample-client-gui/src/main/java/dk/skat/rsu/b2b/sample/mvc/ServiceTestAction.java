@@ -58,8 +58,6 @@ public class ServiceTestAction implements Serializable {
         LOGGER.info("Testing services : " + this.serviceTestForm.getServices().toString());
         LOGGER.info("Testing environments : " + this.serviceTestForm.getEnvironments().toString());
         LOGGER.info("Testing certificates : " + this.serviceTestForm.getCertificates().toString());
-        LOGGER.info("Testing policies : " + this.serviceTestForm.getPoliciesList().toString());
-
 
         String service =  this.serviceTestForm.getService();
         String environment =  this.serviceTestForm.getEnvironment();
@@ -70,11 +68,7 @@ public class ServiceTestAction implements Serializable {
         String serviceResponse = "";
         try {
             String endpoint = ConfigHelper.getConfiguration().getString(configurationPrefix);
-            String policy = this.serviceTestForm.getPolicy();
-            if (!StringUtils.hasText(policy)) {
-                // Go for default defined in config
-                policy = ConfigHelper.getConfiguration().getString("policy");
-            }
+            String policy = "rsu-policy-sign.xml";
 
             if ("VirksomhedKalenderHent".equals(service)) {
                 VirksomhedKalenderHentClient client = new VirksomhedKalenderHentClient(endpoint, policy);
