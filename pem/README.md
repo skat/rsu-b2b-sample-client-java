@@ -2,35 +2,20 @@
 
 ## Transport Layer Security (TLS)
 
-The following certificates are for **Transport Layer Security** only.
-
-* [TEST System](/pem/tls/ssl-chain-0.pem) with the following details:
-
-```
-Owner: CN=*.skat.dk, O=Skatteforvaltningen, L=Herning, ST=Herning, C=DK
-Issuer: CN=GlobalSign RSA OV SSL CA 2018, O=GlobalSign nv-sa, C=BE
-Serial number: 4c50bf969b9d9687ec752a20
-Valid from: Thu Dec 07 14:06:14 CET 2023 until: Tue Jan 07 14:06:13 CET 2025
-Certificate fingerprints:
-	 SHA1: 1B:06:01:45:E4:6B:4E:27:8E:D8:59:59:FB:7E:C0:75:F6:6F:8B:7C
-	 SHA256: 19:C0:53:48:5B:CC:60:3F:4F:E6:32:43:6F:B8:EC:3E:08:EC:C9:06:D2:84:CF:21:19:56:CF:61:2D:19:07:F0
-```
-
-
 Issuer certificates for both **TEST** and **PRODUCTION**:
 
 * [GlobalSign RSA OV SSL CA 2018](/pem/tls/ssl-chain-1.pem)
 * [GlobalSign Root CA](/pem/tls/ssl-chain-2.pem)
 
-### Do I have to install or update these certificates in my system?
+On 2026-12-11 the **PRODUCTION** environment will switch to this issuer certificate chain:
 
-It depends on your system and/or your strategy:
+* [GlobalSign Root R46](https://secure.globalsign.com/cacert/rootr46.crt)
+* [GlobalSign GCC R46 OV TLS CA 2025](http://secure.globalsign.com/cacert/gsgccr46ovtlsca2025.crt)
 
-|   | Trust by installing                  | Update when                     |
-|---|--------------------------------------|---------------------------------|
-| A | Server TLS certificate only/directly | Certificate is renewed          |
-| B | Issuer certificates                  | Issuer certificates are renewed |
-| C | Full chain                           | Do both (A) and (B)             |
+On 2026-12-07 the **TEST** environment will switch to this issuer certificate chain:
+
+* [GlobalSign Root R46](https://secure.globalsign.com/cacert/rootr46.crt)
+* [GlobalSign GCC R46 OV TLS CA 2025](http://secure.globalsign.com/cacert/gsgccr46ovtlsca2025.crt)
 
 ## WS-Security
 
